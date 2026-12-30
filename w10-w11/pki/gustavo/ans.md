@@ -1,7 +1,40 @@
 
 # Applied Cryptography — PKI Assignment
 
+## Section 1 — Your Group's SubCA
+
+### Q1.1 — The CSR is signed with `subca.key`. What does this signature prove, and to whom?
+
+It proves to the Root CA (the professors) that whoever made the request holds the private key matching the public key in the CSR, and that the request was not changed after signing.
+
+It does not prove who the requester is: anyone can create a key pair and write our name in a CSR.
+
+### Q1.2 — Why are the basic constraints and the key usage marked critical?
+
+A verifier that does not understand a critical extension must reject the certificate instead of ignoring the extension.
+
+These two extensions say whether the key may sign certificates. If they were ignored, a student could use their own certificate as a CA and issue certificates for any name.
+
+### Q1.3 — What does `pathlen:0` forbid?
+
+It forbids any other CA below our SubCA. The SubCA can issue certificates to students, but a chain that passes through another CA certificate issued by it is invalid.
+
+---
+
 ## Section 2 — Issuing Certificates
+
+### Q2.1 — What must the Registration Authority check before issuing a certificate, and how?
+
+- **The requester holds the private key:** verify the CSR signature with `openssl req -in request.csr -noout -verify`.
+- **The name is the requester's:** compare the CSR subject with their student card, in person.
+- **The e-mail address is theirs:** send a random code to `up<number>@up.pt` and ask for it back.
+- **The CSR is the one they sent:** compare its hash with the requester in person, in case it was swapped on the way.
+
+### Q2.2 — Why must `issuer.crt` be given with `-untrusted` and not with `-CAfile`?
+
+`-CAfile` is for certificates we already trust, and only the Root is trusted. `issuer.crt` came together with the certificate we are checking, so it could be fake.
+
+With `-untrusted`, OpenSSL only uses it to build the chain, and still checks that the Root signed it. Trusting it directly would let anyone send a fake SubCA along with a fake certificate.
 
 ### Step 2.3 — Personal Certificate Verification
 
@@ -177,9 +210,9 @@ This demonstrates that **trust in a Certificate Authority depends on its cryptog
 
 ### Q3.4 — Which key would have to be certified, and with which algorithm?
 
-The recipient's public key would need to be certified by a trusted Certificate Authority.
+The recipient's (the colleague's) public encryption key, with **ML-KEM** (e.g. ML-KEM-768). Their certified ECDSA key can only be used for signatures.
 
-The sender would use the recipient's certified public key to protect the email's confidentiality, allowing only the holder of the corresponding private key to decrypt it.
+The sender encapsulates a symmetric key under the ML-KEM public key and encrypts the e-mail with it. ML-KEM is post-quantum, so e-mails stored today stay secret even against a future quantum computer.
 
 ### Q3.5 — Recall harvest now, decrypt later: why is stored e-mail a particularly good target?
 
