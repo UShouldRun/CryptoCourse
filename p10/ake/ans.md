@@ -5,7 +5,7 @@ completed `check_server`. Run them from inside `pki/henrique` (needs
 `cryptography>=48`):
 
 ```
-python3 ../../ake/ake_server.py                    # my.key, my.crt, issuer.crt
+python3 ../../ake/ake_server.py                    # my.key, my.crt, issuer-subca-gm.crt
 python3 ../../ake/ake_client.py up<number>@up.pt   # ../root/root.crt
 ```
 
@@ -36,7 +36,7 @@ Remove check 2 (the e-mail address) from `check_server` in `ake_client.py`. Then
 
 1. intercepts $ek$, sent by the client that wants to talk to Alice;
 2. runs the normal `ake_server.py` with **their own** `my.key`, `my.crt` and
-   `issuer.crt`: encapsulates under $ek$ and signs $(ek, c)$;
+   issuer certificate: encapsulates under $ek$ and signs $(ek, c)$;
 3. sends the result to the client.
 
 The chain is valid up to the Root and the signature is valid under the key in the

@@ -1,0 +1,6 @@
+basicConstraints = critical, CA:FALSE
+keyUsage = critical, digitalSignature
+extendedKeyUsage = emailProtection
+subjectAltName = email:up202306287@up.pt
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid

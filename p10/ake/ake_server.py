@@ -1,6 +1,6 @@
 """Server of the authenticated post-quantum key exchange of the weeks 10-11 practical.
 
-Run inside pki/henrique, which holds my.key, my.crt and issuer.crt:
+Run inside pki/henrique, which holds my.key, my.crt and issuer-subca-gm.crt:
     python3 ../../ake/ake_server.py
 """
 import base64
@@ -59,7 +59,7 @@ def main():
     K, c = mlkem.MLKEM768PublicKey.from_public_bytes(ek).encapsulate()
     signature = sk.sign(ek + c, ec.ECDSA(hashes.SHA256()))
     print('Send message 2 to the client.')
-    send(2, c, signature, der('my.crt'), der('issuer.crt'))
+    send(2, c, signature, der('my.crt'), der('issuer-subca-gm.crt'))
     key = session_key(K, ek, c)
 
     nonce, ciphertext = receive(3)

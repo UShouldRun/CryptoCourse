@@ -1,6 +1,8 @@
 
 # Applied Cryptography — PKI Assignment
 
+> The commands below use the file names from the assignment. In this repo, `pki/me` is `pki/<student>`, `issuer.crt` is `issuer-subca-gm.crt`, `msg.txt`, `msg.p7m` and `bad.p7m` are in `signed-messages/`, and `pki/subca` is `pki/subca-ge`. See `pki/README.md`.
+
 ## Section 1 — Your Group's SubCA
 
 ### Q1.1 — The CSR is signed with `subca.key`. What does this signature prove, and to whom?
